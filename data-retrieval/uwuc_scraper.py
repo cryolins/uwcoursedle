@@ -46,7 +46,8 @@ def get_subjects_from_ucal(ucal_url: str):
     print(f"{len(subject_collapsibles)} subject collapsibles found! getting subjects...")
 
     for sc in subject_collapsibles:
-        subject_str = sc.get_attribute("name")
+        first_h2 = sc.find_element(By.TAG_NAME, "h2")
+        subject_str = first_h2.text
         split_subject_str = subject_str.split("(")
         subject_entry = {}
         subject_entry["subjectCode"] = split_subject_str[-1].strip(" )")
