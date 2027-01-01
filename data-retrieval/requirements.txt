@@ -2,6 +2,7 @@ requests
 beautifulsoup4
 selenium
 python-dotenv
+sentence-transformers
 langchain-huggingface
 numpy
 pandas

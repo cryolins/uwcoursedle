@@ -1,14 +1,9 @@
-import os
 import json
 from pathlib import Path
-from dotenv import load_dotenv
-from langchain_huggingface.embeddings import HuggingFaceEndpointEmbeddings
+from langchain_huggingface.embeddings import HuggingFaceEmbeddings
 
 # get huggingface and model
-load_dotenv()
-hf_key = os.getenv("HUGGINGFACE_API_KEY")
-embeddings_model = HuggingFaceEndpointEmbeddings(
-        model="sentence-transformers/all-MiniLM-L6-v2", huggingfacehub_api_token=hf_key)
+embeddings_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 # get json source and target file locations
 root_path = Path(__file__).resolve().parents[1]

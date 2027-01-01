@@ -44,8 +44,6 @@ jobs:
 
             - name: Prepare embeddings
               run: python prep_embeddings.py
-              env:
-                HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
 
             - name: Filter daily playables
               run: python filter_daily_by_vecs.py
