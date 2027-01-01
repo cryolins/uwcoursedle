@@ -1,12 +1,22 @@
 import requests
+from datetime import date
 import os
 from dotenv import load_dotenv
 import pandas as pd
 from io import StringIO
 
 # consts
-TERM_CODES = ["1259", "1261", "1265"] # termcodes for fall, winter, and spring of 2025-2026
 OUTPUT_FILE = "first-pass.json"
+
+# default terms: current school year f,w,s
+def get_curr_terms():
+    today = date.today()
+    year_shift = -1 if today.month < 9 else 0
+    year_code = (today.year + year_shift) % 100
+    year_after_code = (year_code + 1) % 100
+    return [f"1{year_code}9", f"1{year_after_code}1", f"1{year_after_code}5"]
+
+term_codes = get_curr_terms()
 
 # get api key
 load_dotenv()
@@ -14,7 +24,7 @@ UW_API_KEY = os.getenv("UW_API_KEY")
 
 term_dfs: list[pd.DataFrame] = []
 
-for code in TERM_CODES:
+for code in term_codes:
     url = f"https://openapi.data.uwaterloo.ca/v3/Courses/{code}"
     term_response = requests.get(url, headers={ "x-api-key" : UW_API_KEY })
 
@@ -24,7 +34,7 @@ for code in TERM_CODES:
     else:
         raise Exception(f"failed to load term {code}")
     
-print("fetched all 3 terms successfully!")
+print("fetched all 3 terms successfully!", term_codes)
 
 df = pd.concat(term_dfs, ignore_index=True)
 
