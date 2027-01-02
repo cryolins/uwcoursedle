@@ -3,6 +3,7 @@
     import { CircleQuestionMark } from '@lucide/svelte';
 	import ScrollArea from "../../ui/scroll-area/scroll-area.svelte";
 	import { MAX_DAILY_GUESSES } from "$lib/config";
+    import updated from "./updated.json";
 </script>
  
 <Dialog.Root>
@@ -29,7 +30,7 @@
                 </p>
                 <p>
                     Note: these courses are based off those listed on the University of Waterloo’s <a href="https://uwaterloo.ca/academic-calendar/undergraduate-studies/catalog#/home" class="underline" target="_blank" rel="noopener noreferrer">undergraduate calendar</a>.
-                    <br/><span class="italic">Last updated: March 2026 (2025-2026 academic year)</span>.
+                    <br/><span class="italic">Last updated: {updated.lastUpdated} ({updated.academicYear}-{updated.academicYear + 1} academic year)</span>.
                 </p>
                 <p>
                     Have fun! - Pei Lin He   (<a href="https://github.com/cryolins/uwcoursedle" class="underline" target="_blank" rel="noopener noreferrer">view UWCoursedle on GitHub</a>)

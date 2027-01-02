@@ -48,10 +48,14 @@ jobs:
             - name: Filter daily playables
               run: python filter_daily_by_vecs.py
 
+            - name: Update date and school year message
+              run: python edit_upd_msgs.py
+
             - name: Validate generated JSON
               run: |
                 python -m json.tool ../frontend/src/lib/domain/server/courses.json > /dev/null
                 python -m json.tool ../frontend/src/lib/domain/server/playable-list.json > /dev/null
+                python -m json.tool ../frontend/src/lib/components/custom/dialogs/updated.json > /dev/null
 
             - name: Create PR
               uses: peter-evans/create-pull-request@v8
@@ -66,3 +70,4 @@ jobs:
                 add-paths: |
                     frontend/src/lib/domain/server/courses.json
                     frontend/src/lib/domain/server/playable-list.json
+                    frontend/src/lib/components/custom/dialogs/updated.json
